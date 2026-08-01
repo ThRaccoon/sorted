@@ -1,0 +1,26 @@
+class_name Enums
+
+enum CriteriaType {
+	NUMBER,
+	ADDRESS,
+	WEIGHT,
+	VOLUME,
+	IS_FLAMMABLE,
+	IS_FRAGILE,
+	IS_RADIOACTIVE,
+	IS_TEMPERATURE_SENSITIVE,
+	KEEP_DRY,
+	REQUIRES_CAREFUL_HANDLING,
+	REQUIRES_UPRIGHT,
+}
+
+enum Address {
+	N,
+	NE,
+	E,
+	SE,
+	S,
+	SW,
+	W,
+	NW,
+}

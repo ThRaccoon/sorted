@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0g4giixv22ud"
-path="res://.godot/imported/symbol_flamable.png-7b23487e8083b5b4818eb786453549a2.ctex"
+uid="uid://ckcuuou20a0kd"
+path="res://.godot/imported/button_blue_hoverd.png-1340ca0421aaabca26f02226405c36bd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/box_symbols/symbol_flamable.png"
-dest_files=["res://.godot/imported/symbol_flamable.png-7b23487e8083b5b4818eb786453549a2.ctex"]
+source_file="res://assets/sprites/buttons/button_blue_hoverd.png"
+dest_files=["res://.godot/imported/button_blue_hoverd.png-1340ca0421aaabca26f02226405c36bd.ctex"]
 
 [params]
 

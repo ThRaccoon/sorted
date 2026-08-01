@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfoqmt8ych418"
-path="res://.godot/imported/symbol_fragile.png-b870ff29d8b1bccc9a2abd25599d5125.ctex"
+path="res://.godot/imported/fragile.png-c5c562012785373f2ac2c2bfe4dcdd9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/box_symbols/symbol_fragile.png"
-dest_files=["res://.godot/imported/symbol_fragile.png-b870ff29d8b1bccc9a2abd25599d5125.ctex"]
+source_file="res://assets/sprites/box_symbols/fragile.png"
+dest_files=["res://.godot/imported/fragile.png-c5c562012785373f2ac2c2bfe4dcdd9e.ctex"]
 
 [params]
 

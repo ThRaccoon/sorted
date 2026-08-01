@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://cytgs2krsyqpt"]
+
+[ext_resource type="Texture2D" uid="uid://drad866i52qlg" path="res://assets/sprites/background/background.png" id="1_vdfen"]
+[ext_resource type="Texture2D" uid="uid://en2s4m3p6f7" path="res://assets/sprites/dropper/dropper.png" id="2_b5smo"]
+[ext_resource type="Texture2D" uid="uid://dqcplofuvsa4i" path="res://assets/sprites/rail/rail_animation_sheet.png" id="2_qrcn6"]
+[ext_resource type="Script" uid="uid://b42dwv0vufhom" path="res://scenes/in_game/rail.gd" id="3_jdxkp"]
+[ext_resource type="Texture2D" uid="uid://dpasip877qlv6" path="res://assets/sprites/lever/lever_animation_sheet.png" id="4_2l1wr"]
+[ext_resource type="Script" uid="uid://cg4dxmjrxeyac" path="res://scenes/in_game/lever.gd" id="4_vcank"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5smo"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(0, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l1wr"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(600, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcank"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(1200, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdxkp"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(1800, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etdxo"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(2400, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g15a4"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(3000, 0, 600, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o05qi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5smo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2l1wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcank")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdxkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etdxo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g15a4")
+}],
+"loop": 1,
+"name": &"roll",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxed4"]
+atlas = ExtResource("4_2l1wr")
+region = Rect2(0, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1082"]
+atlas = ExtResource("4_2l1wr")
+region = Rect2(600, 0, 600, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xenm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxed4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1082")
+}],
+"loop": 0,
+"name": &"click",
+"speed": 2.5
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1xenm"]
+radius = 12.165525
+
+[node name="InGame" type="Node2D" unique_id=1365823894]
+
+[node name="GameManager" type="Node" parent="." unique_id=759827839]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1373597483]
+texture = ExtResource("1_vdfen")
+
+[node name="Dropper" type="Sprite2D" parent="." unique_id=1599960372]
+texture = ExtResource("2_b5smo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1541821645]
+
+[node name="Rail" type="Area2D" parent="." unique_id=2053386638]
+script = ExtResource("3_jdxkp")
+
+[node name="Anim" type="AnimatedSprite2D" parent="Rail" unique_id=754749425]
+sprite_frames = SubResource("SpriteFrames_o05qi")
+animation = &"roll"
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Rail" unique_id=1978370230]
+
+[node name="Col" type="CollisionShape2D" parent="Rail" unique_id=1145415087]
+
+[node name="Lever" type="Area2D" parent="." unique_id=664103988 node_paths=PackedStringArray("rail")]
+script = ExtResource("4_vcank")
+rail = NodePath("../Rail")
+
+[node name="Anim" type="AnimatedSprite2D" parent="Lever" unique_id=529978961]
+sprite_frames = SubResource("SpriteFrames_1xenm")
+animation = &"click"
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Lever" unique_id=1969973261]
+
+[node name="Col" type="CollisionShape2D" parent="Lever" unique_id=561383194]
+position = Vector2(100, 125)
+shape = SubResource("CircleShape2D_1xenm")
+
+[connection signal="mouse_entered" from="Lever" to="Lever" method="_on_mouse_entered"]

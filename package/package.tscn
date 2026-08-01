@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dmnufiocoah1x"]
+
+[ext_resource type="Script" uid="uid://cesd8phfttpcp" path="res://package/package.gd" id="1_cxvwr"]
+[ext_resource type="Texture2D" uid="uid://do5sef3rs6avy" path="res://assets/sprites/boxes/box_01.png" id="1_mtonn"]
+[ext_resource type="Texture2D" uid="uid://61c55hlfpw6i" path="res://assets/sprites/box_symbols/radioactive.png" id="2_3f0lw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4xm1"]
+
+[node name="Package" type="Area2D" unique_id=1829135561]
+script = ExtResource("1_cxvwr")
+
+[node name="BoxSpr" type="Sprite2D" parent="." unique_id=1775798768]
+texture = ExtResource("1_mtonn")
+
+[node name="StickerSpr" type="Sprite2D" parent="." unique_id=465803320]
+position = Vector2(27, 12)
+texture = ExtResource("2_3f0lw")
+
+[node name="TriggerCol" type="CollisionShape2D" parent="." unique_id=1548810695]
+shape = SubResource("RectangleShape2D_x4xm1")

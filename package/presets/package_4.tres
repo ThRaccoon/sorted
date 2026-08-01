@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PackageData" format=3 uid="uid://bhmqh2y8wbse8"]
+
+[ext_resource type="Script" uid="uid://dxai6om30c6i3" path="res://package/package_preset.gd" id="1_tq7j4"]
+[ext_resource type="Texture2D" uid="uid://bu1a3oy4cvxw4" path="res://assets/sprites/boxes/box_04.png" id="2_637ar"]
+
+[resource]
+script = ExtResource("1_tq7j4")
+texture = ExtResource("2_637ar")
+sticker_pos = Vector2(28, 12)
+metadata/_custom_type_script = "uid://dxai6om30c6i3"

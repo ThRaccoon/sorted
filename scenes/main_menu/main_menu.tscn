@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dqr42msjal8lr"]
+
+[ext_resource type="Texture2D" uid="uid://drad866i52qlg" path="res://assets/sprites/background/background.png" id="1_fsom3"]
+[ext_resource type="Texture2D" uid="uid://cu6v8simigkip" path="res://assets/sprites/title/title.png" id="2_0ebjn"]
+[ext_resource type="Texture2D" uid="uid://dn22cmyfpaq8u" path="res://assets/sprites/buttons/button_orange.png" id="3_3ovsr"]
+[ext_resource type="FontFile" uid="uid://df3d4b8sg30c2" path="res://assets/font/Jersey10-Regular.ttf" id="3_ob46e"]
+[ext_resource type="Texture2D" uid="uid://taqroye35q7b" path="res://assets/sprites/buttons/button_orange_hoverd.png" id="4_5seab"]
+[ext_resource type="Script" uid="uid://c71h3l11xo1wl" path="res://scenes/main_menu/exit_btn.gd" id="4_uqeha"]
+[ext_resource type="Script" uid="uid://b8gd231ecasan" path="res://scenes/main_menu/play_btn.gd" id="5_5seab"]
+
+[node name="MainMenu" type="Node2D" unique_id=618461895]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=320881313]
+texture = ExtResource("1_fsom3")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=138998118]
+position = Vector2(0, -25)
+texture = ExtResource("2_0ebjn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=13938235]
+
+[node name="Control" type="Control" parent="." unique_id=754864519]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+
+[node name="Play" type="TextureButton" parent="Control" unique_id=1220801030]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 29.0
+offset_right = 28.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.25, 1.25)
+texture_normal = ExtResource("3_3ovsr")
+texture_pressed = ExtResource("3_3ovsr")
+texture_hover = ExtResource("4_5seab")
+script = ExtResource("5_5seab")
+
+[node name="Label" type="Label" parent="Control/Play" unique_id=466786258]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -9.0
+offset_right = 18.5
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_ob46e")
+text = "P L A Y"
+
+[node name="Exit" type="TextureButton" parent="Control" unique_id=804959100]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 70.0
+offset_right = 28.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.25, 1.25)
+texture_normal = ExtResource("3_3ovsr")
+texture_pressed = ExtResource("3_3ovsr")
+texture_hover = ExtResource("4_5seab")
+script = ExtResource("4_uqeha")
+
+[node name="Label" type="Label" parent="Control/Exit" unique_id=1439475548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.5
+offset_top = -9.0
+offset_right = 15.5
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_ob46e")
+text = "E X I T"
+
+[connection signal="pressed" from="Control/Play" to="Control/Play" method="_on_pressed"]
+[connection signal="pressed" from="Control/Exit" to="Control/Exit" method="_on_pressed"]

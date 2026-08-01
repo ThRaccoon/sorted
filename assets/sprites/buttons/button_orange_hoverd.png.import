@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ooki57bchs2x"
-path="res://.godot/imported/symbol_up.png-da6160033f67b007bec00f0862e264fc.ctex"
+uid="uid://taqroye35q7b"
+path="res://.godot/imported/button_orange_hoverd.png-f59375db7fff13f9436341e59430b078.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/box_symbols/symbol_up.png"
-dest_files=["res://.godot/imported/symbol_up.png-da6160033f67b007bec00f0862e264fc.ctex"]
+source_file="res://assets/sprites/buttons/button_orange_hoverd.png"
+dest_files=["res://.godot/imported/button_orange_hoverd.png-f59375db7fff13f9436341e59430b078.ctex"]
 
 [params]
 

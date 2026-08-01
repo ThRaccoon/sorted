@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://61c55hlfpw6i"
-path="res://.godot/imported/symbol_toxic.png-136b318432c493ded8ae4f6fb715d235.ctex"
+uid="uid://dhmghuhcypeqa"
+path="res://.godot/imported/button_green_hoverd.png-7f3140eea42f00bb19cb613dad0764aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/box_symbols/symbol_toxic.png"
-dest_files=["res://.godot/imported/symbol_toxic.png-136b318432c493ded8ae4f6fb715d235.ctex"]
+source_file="res://assets/sprites/buttons/button_green_hoverd.png"
+dest_files=["res://.godot/imported/button_green_hoverd.png-7f3140eea42f00bb19cb613dad0764aa.ctex"]
 
 [params]
 

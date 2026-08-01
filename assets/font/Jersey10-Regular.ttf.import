@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://durtukpebposj"
-path="res://.godot/imported/dogica.otf-267990f3d93dfc26c37798b21ea85e1e.fontdata"
+uid="uid://df3d4b8sg30c2"
+path="res://.godot/imported/Jersey10-Regular.ttf-0cbaca75d4dc10018c82ab0cf975dff5.fontdata"
 
 [deps]
 
-source_file="res://assets/font/dogica.otf"
-dest_files=["res://.godot/imported/dogica.otf-267990f3d93dfc26c37798b21ea85e1e.fontdata"]
+source_file="res://assets/font/Jersey10-Regular.ttf"
+dest_files=["res://.godot/imported/Jersey10-Regular.ttf-0cbaca75d4dc10018c82ab0cf975dff5.fontdata"]
 
 [params]
 
