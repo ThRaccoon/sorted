@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v54v644fr22p"
-path="res://.godot/imported/button_close_sheet.png-1ca9b8ac19c214b6193fe3a6ddd17724.ctex"
+uid="uid://cabh6wofqd40g"
+path="res://.godot/imported/button_close_hoverd.png-3a76f0f5e1712e598a7f018db7d6d6e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/buttons/button_close_sheet.png"
-dest_files=["res://.godot/imported/button_close_sheet.png-1ca9b8ac19c214b6193fe3a6ddd17724.ctex"]
+source_file="res://assets/sprites/buttons/button_close_hoverd.png"
+dest_files=["res://.godot/imported/button_close_hoverd.png-3a76f0f5e1712e598a7f018db7d6d6e5.ctex"]
 
 [params]
 
