@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cytgs2krsyqpt"]
 
 [ext_resource type="Texture2D" uid="uid://drad866i52qlg" path="res://assets/sprites/background/background.png" id="1_vdfen"]
+[ext_resource type="Script" uid="uid://c3u7fo0ipa4o5" path="res://scenes/in_game/game_manager.gd" id="1_vum0t"]
 [ext_resource type="Texture2D" uid="uid://en2s4m3p6f7" path="res://assets/sprites/dropper/dropper.png" id="2_b5smo"]
 [ext_resource type="Texture2D" uid="uid://dqcplofuvsa4i" path="res://assets/sprites/rail/rail_animation_sheet.png" id="2_qrcn6"]
 [ext_resource type="Script" uid="uid://b42dwv0vufhom" path="res://scenes/in_game/rail.gd" id="3_jdxkp"]
@@ -13,6 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://dagxjslorp48h" path="res://assets/sprites/tick/tick.png" id="11_5ywo6"]
 [ext_resource type="Texture2D" uid="uid://b2huqw4cxe1gr" path="res://assets/sprites/buttons/button_close.png" id="12_0i42c"]
 [ext_resource type="Texture2D" uid="uid://cabh6wofqd40g" path="res://assets/sprites/buttons/button_close_hoverd.png" id="13_f7kmd"]
+[ext_resource type="Texture2D" uid="uid://cjusjkcm8h1e0" path="res://assets/sprites/buttons/button_green.png" id="14_pfn54"]
+[ext_resource type="Texture2D" uid="uid://dhmghuhcypeqa" path="res://assets/sprites/buttons/button_green_hoverd.png" id="15_vum0t"]
+[ext_resource type="Texture2D" uid="uid://d0bpuyttid6jl" path="res://assets/sprites/buttons/button_blue.png" id="16_vgbfp"]
+[ext_resource type="Texture2D" uid="uid://ckcuuou20a0kd" path="res://assets/sprites/buttons/button_blue_hoverd.png" id="17_hs64y"]
+[ext_resource type="Texture2D" uid="uid://dxwnvwryjy2c3" path="res://assets/sprites/clock/clock_animation_sheet.png" id="19_vgbfp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b5smo"]
 atlas = ExtResource("2_qrcn6")
@@ -120,9 +126,32 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hs64y"]
+atlas = ExtResource("19_vgbfp")
+region = Rect2(0, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq3as"]
+atlas = ExtResource("19_vgbfp")
+region = Rect2(600, 0, 600, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1drl6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hs64y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xq3as")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
+
 [node name="InGame" type="Node2D" unique_id=1365823894]
 
 [node name="GameManager" type="Node" parent="." unique_id=759827839]
+script = ExtResource("1_vum0t")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1373597483]
 z_index = -10
@@ -354,6 +383,79 @@ offset_bottom = -122.0
 texture_normal = ExtResource("12_0i42c")
 texture_pressed = ExtResource("12_0i42c")
 texture_hover = ExtResource("13_f7kmd")
+
+[node name="Ship" type="TextureButton" parent="PackagePopUp" unique_id=603823777]
+offset_left = 8.0
+offset_top = 96.0
+offset_right = 86.0
+offset_bottom = 112.0
+texture_normal = ExtResource("14_pfn54")
+texture_pressed = ExtResource("14_pfn54")
+texture_hover = ExtResource("15_vum0t")
+
+[node name="Ship" type="Label" parent="PackagePopUp/Ship" unique_id=844716287]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -9.0
+offset_right = 18.5
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.69803923, 0.69803923, 0.69803923, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "S H I P"
+
+[node name="Hold" type="TextureButton" parent="PackagePopUp" unique_id=837368440]
+offset_left = -86.0
+offset_top = 96.0
+offset_right = -8.0
+offset_bottom = 112.0
+texture_normal = ExtResource("16_vgbfp")
+texture_pressed = ExtResource("16_vgbfp")
+texture_hover = ExtResource("17_hs64y")
+
+[node name="Ship" type="Label" parent="PackagePopUp/Hold" unique_id=1179872495]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -9.0
+offset_right = 18.5
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.69803923, 0.69803923, 0.69803923, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "H O L D"
+
+[node name="Clock" type="AnimatedSprite2D" parent="." unique_id=1654927971]
+sprite_frames = SubResource("SpriteFrames_1drl6")
+autoplay = "default"
+
+[node name="ClockLabel" type="Label" parent="Clock" unique_id=423021597]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -289.0
+offset_top = -295.0
+offset_right = -241.0
+offset_bottom = -277.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.30980393, 0.68235296, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 14
+text = " 0 0   0 0"
 
 [connection signal="area_shape_entered" from="Rail" to="Rail" method="_on_area_shape_entered"]
 [connection signal="mouse_entered" from="Lever" to="Lever" method="_on_mouse_entered"]
