@@ -282,9 +282,8 @@ offset_right = -4.0
 offset_bottom = 145.0
 theme_override_colors/font_color = Color(0.85882354, 0.85882354, 0.85882354, 1)
 theme_override_fonts/font = ExtResource("8_g15a4")
-text = "Every package has an information label. 
-Use the details on the label to decide 
-if it meets today's criteria."
+text = "Shift complete! Great job!
+The next shift starts soon."
 
 [node name="Label" type="Label" parent="Manager" unique_id=228258795]
 offset_left = -272.0
@@ -316,6 +315,7 @@ theme_override_fonts/font = ExtResource("8_g15a4")
 text = "OK"
 
 [node name="PackagePopUp" type="Sprite2D" parent="." unique_id=2065638801]
+visible = false
 z_index = 4
 texture = ExtResource("10_w1082")
 script = ExtResource("15_sfkj0")
@@ -396,7 +396,7 @@ offset_bottom = -25.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_g15a4")
 theme_override_font_sizes/font_size = 15
-text = "  Radio Active: "
+text = "  Radioactive: "
 
 [node name="RadioactiveTick" type="Sprite2D" parent="PackagePopUp/Radioactive" unique_id=35897296]
 position = Vector2(174, 9)
@@ -452,7 +452,7 @@ offset_bottom = 27.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_g15a4")
 theme_override_font_sizes/font_size = 15
-text = "  Up Right: "
+text = "  Upright: "
 
 [node name="UpRightTick" type="Sprite2D" parent="PackagePopUp/UpRight" unique_id=189885638]
 position = Vector2(174, 9)
@@ -557,6 +557,7 @@ sprite_frames = SubResource("SpriteFrames_hgmbb")
 autoplay = "default"
 
 [node name="NodePopUp" type="Sprite2D" parent="." unique_id=1109428029]
+visible = false
 z_index = 4
 texture = ExtResource("24_2m768")
 script = ExtResource("25_k2iyd")

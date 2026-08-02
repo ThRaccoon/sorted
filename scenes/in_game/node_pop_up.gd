@@ -6,21 +6,21 @@ var is_first_time_closed :bool = true
 var node_button_is_active = false
 
 var criteria_statements: Array[String] = [
-	"-Should be flammable",
-	"-Should be fragile",
-	"-Should be radioactive",
-	"-Should be temperature sensitive",
-	"-Should be kept dry",
-	"-Should be handled carefully",
-	"-Should be upright",
+	"- Flammable",
+	"- Fragile",
+	"- Radioactive",
+	"- Temperature Sensitive",
+	"- Keep Dry",
+	"- Careful Handling",
+	"- Upright",
 	# false versions, same order
-	"-Should NOT be flammable",
-	"-Should NOT be fragile",
-	"-Should NOT be radioactive",
-	"-Should NOT be temperature sensitive",
-	"-Should NOT be kept dry",
-	"-Should NOT be handled carefully",
-	"-Should NOT be upright",
+	"- NOT Flammable",
+	"- NOT Fragile",
+	"- NOT Radioactive",
+	"- NOT Temperature Sensitive",
+	"- NOT Keep Dry",
+	"- NOT Careful Handling",
+	"- NOT Upright",
 ]
 
 # Called when the node enters the scene tree for the first time.

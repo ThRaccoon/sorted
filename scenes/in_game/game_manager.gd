@@ -11,7 +11,9 @@ var tutorial_step :int = 0
 @onready var manager_sfx: AudioStreamPlayer2D = $"../Manager/SFX"
 @onready var manager: AnimatedSprite2D = $"../Manager"
 var manager_ok_button_first_time_pressed :bool = true
+@onready var manager_ok_button: TextureButton = $"../Manager/ManagerOkButton"
 #===
+
 
 #lever
 @onready var lever: Area2D = $"../Lever"
@@ -27,19 +29,19 @@ var _sfx_timer_id := 0
 #=====
 
 #levels
-var quota: int = 1
-var day_number :int = 5
+var quota: int = 1 # change to 5 
+var day_number :int = 1
 var max_number_fails :int = 5
-var shift_length :float = 300 #in second 
+var shift_length :float = 600 #in second 
 var is_shift_started :bool = false
 var time_accumulator :float = 0.0
+var correct_choices: int = 0
+var mistake_choices: int = 0
 #=====
 
 #package evaluation
 var current_package_data: PackageData = null
 var current_criteria_selection: Dictionary = {}
-var correct_choices: int = 0
-var mistake_choices: int = 0
 
 var mistake_replicas = {
 	0: "Hey, that's not correct.\nBe more careful.",
@@ -61,7 +63,7 @@ var tutorial_replicas = {
 func _ready() -> void:
 	_update_clock() 
 	_next_tutorial_step()
-	current_criteria_selection = generate_criteria_selection(7)
+	current_criteria_selection = generate_criteria_selection(day_number)
 	node_pop_up.display_criteria(current_criteria_selection, quota)
 	print(current_criteria_selection)
 	
@@ -83,20 +85,30 @@ func _shift_timer(delta) -> void:
 				# do whatever should happen when it reaches 0
 				_on_shift_ended()
 				
-# 1 2 3 . 4
+
+
 func _update_clock() -> void:
 	var whole: int = int(shift_length)              
 	var first_digit: int = whole / 100 % 10          
 	var second_digit: int = whole / 10 % 10         
 	var third_digit: int = whole % 10               
 	var fourth_digit: int = int(round(shift_length * 10)) % 10
-	var result :String = " " + str(first_digit)+" "+str(second_digit)+"  "+str(third_digit)+" "+ str(fourth_digit)
+	var result :String = " " + str(first_digit)+" "+str(second_digit)+"   "+str(third_digit)+" "+ str(fourth_digit)
 	clock_label.text = result
 	
 	
 	
 func _on_shift_ended() -> void:
-	pass
+	manager.visible = true
+	play_manager_sfx()
+	manager_speach.text = "YOU'RE FIRED!\nToo slow.\nPack up and leave!"
+	lever.can_use_lever = false
+	manager_ok_button.visible = false
+	tutorial_arrow_lever.visible = false
+	is_shift_started = false
+	await get_tree().create_timer(7.0).timeout
+	get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn")
+	
 	
 func _next_tutorial_step() -> void:
 	manager.visible = true
@@ -110,9 +122,21 @@ func _next_tutorial_step() -> void:
 		tutorial_arrow_lever.visible = true
 		lever.can_use_lever = true
 	
+func _next_mistake_made() -> void:
+	manager.visible = true
+	play_manager_sfx()
+	manager_speach.text = mistake_replicas[mistake_choices]
+	if mistake_choices == max_number_fails:
+		is_shift_started = false
+		lever.can_use_lever = false
+		manager_ok_button.visible = false
+		tutorial_arrow_lever.visible = false
+		await get_tree().create_timer(7.0).timeout
+		get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn")
 		
 func play_manager_sfx():
 	manager_sfx.play()
+	manager_ok_button.visible = true
 		
 	if tutorial_step >= 1:
 		_sfx_timer_id += 1
@@ -144,27 +168,37 @@ func _update_calendar() -> void:
 
 func _on_ship_pressed() -> void:
 	var result: bool = compare_criteria(current_criteria_selection, current_package_data)
+	tutorial_arrow_lever.visible = true
+	lever.can_use_lever = true
 	if result:
 		correct_choices += 1
+		if(correct_choices >= quota):
+			_next_day()
 	else:
+		_next_mistake_made()
 		mistake_choices += 1
-	print(correct_choices)
-	print(mistake_choices)
+		
+	
 	
 func _on_hold_pressed() -> void:
 	var result: bool = compare_criteria(current_criteria_selection, current_package_data)
+	tutorial_arrow_lever.visible = true
+	lever.can_use_lever = true
 	if !result:
 		correct_choices += 1
+		if(correct_choices >= quota):
+			_next_day()
 	else:
+		_next_mistake_made()
 		mistake_choices += 1
-	print(correct_choices)
-	print(mistake_choices)
+		
 	
 	
 # Randomly picks N unique criteria (out of the 7 flag-type ones, indices 0-6)
 # and randomly decides if each should be true or false.
 # Returns a Dictionary { criteria_index: bool }
 func generate_criteria_selection(n: int) -> Dictionary:
+	
 	var indices: Array = range(7) # 0..6
 	indices.shuffle()
 	n = clampi(n, 0, 7)
@@ -196,3 +230,40 @@ func compare_criteria(selection: Dictionary, package_data: PackageData) -> bool:
 		if actual != expected:
 			return false
 	return true
+	
+func _next_day() -> void:
+	if day_number < 5 :
+		manager.visible = true
+		play_manager_sfx()
+		manager_speach.text ="Shift complete! Great job!\nThe next shift starts soon."
+		lever.can_use_lever = false
+		tutorial_arrow_lever.visible = false
+		manager_ok_button.visible = false
+		is_shift_started = false
+		await get_tree().create_timer(7.0).timeout
+		lever.can_use_lever = true
+		quota +=2
+		day_number += 1
+		max_number_fails = 5
+		shift_length = 600
+		time_accumulator = 0.0
+		correct_choices = 0
+		mistake_choices = 0
+		_update_calendar()
+		_update_clock()
+		current_criteria_selection = generate_criteria_selection(day_number)
+		node_pop_up.display_criteria(current_criteria_selection, quota)
+		manager.visible = false
+		tutorial_arrow_node.visible = true
+		tutorial_arrow_lever.visible = true
+	else:
+		manager.visible = true
+		play_manager_sfx()
+		manager_speach.text = "You've shipped it!\nThanks for playing Ship It!\nWe hope you had fun!"
+		lever.can_use_lever = false
+		tutorial_arrow_lever.visible = false
+		manager_ok_button.visible = false
+		await get_tree().create_timer(7.0).timeout
+		get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn")
+		
+	 

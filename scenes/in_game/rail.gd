@@ -89,7 +89,7 @@ func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int
 	print(current_package.data.active_criterias)
 		
 	if is_first_package:
-		await get_tree().create_timer(0.2).timeout
+		#await get_tree().create_timer(0.2).timeout
 		tutorial_arrow_box.visible = true
 		is_first_package = false
 		

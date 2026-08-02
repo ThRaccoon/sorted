@@ -8,7 +8,7 @@ extends Area2D
 @onready var game_manager: Node = $"../GameManager"
 
 var is_mouse_inside := false
-var can_use_lever :bool = true # change it to false
+var can_use_lever :bool = false
 
 func _ready() -> void:
 	sfx.stream = preload("res://assets/sfx/lever_sfx.wav")
@@ -26,12 +26,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			anim.play("click")
 			sfx.play()
 			rail.start_rolling()
-			#can_use_lever = false decomendt it
+			can_use_lever = false 
 			game_manager.is_shift_started = true
+			tutorial_arrow_lever.visible = false
 			
 			if game_manager.tutorial_step == 3:
 				game_manager._next_tutorial_step()
-				tutorial_arrow_lever.visible = false
 			
 			
 func _on_animation_finished() -> void:
