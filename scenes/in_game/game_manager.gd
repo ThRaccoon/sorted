@@ -27,6 +27,7 @@ var _sfx_timer_id := 0
 #=====
 
 #levels
+var quota: int = 1
 var day_number :int = 5
 var max_number_fails :int = 5
 var shift_length :float = 300 #in second 
@@ -60,7 +61,8 @@ var tutorial_replicas = {
 func _ready() -> void:
 	_update_clock() 
 	_next_tutorial_step()
-	current_criteria_selection = generate_criteria_selection(3)
+	current_criteria_selection = generate_criteria_selection(7)
+	node_pop_up.display_criteria(current_criteria_selection, quota)
 	print(current_criteria_selection)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
