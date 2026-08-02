@@ -27,14 +27,18 @@ var _sfx_timer_id := 0
 #=====
 
 #levels
-var day_number :int = 1
-var fail_count :int = 0
+var day_number :int = 5
 var max_number_fails :int = 5
 var shift_length :float = 300 #in second 
 var is_shift_started :bool = false
 var time_accumulator :float = 0.0
 #=====
 
+#package evaluation
+var current_package_data: PackageData = null
+var current_criteria_selection: Dictionary = {}
+var correct_choices: int = 0
+var mistake_choices: int = 0
 
 var mistake_replicas = {
 	0: "Hey, that's not correct.\nBe more careful.",
@@ -56,8 +60,9 @@ var tutorial_replicas = {
 func _ready() -> void:
 	_update_clock() 
 	_next_tutorial_step()
-
-
+	current_criteria_selection = generate_criteria_selection(3)
+	print(current_criteria_selection)
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	_shift_timer(delta)
@@ -123,14 +128,6 @@ func _on_manager_ok_button_pressed() -> void:
 		tutorial_arrow_node.visible = true
 		manager_ok_button_first_time_pressed = false
 
-
-func _on_ship_pressed() -> void:
-	pass # Replace with function body.
-
-
-func _on_hold_pressed() -> void:
-	pass # Replace with function body.
-
 func _update_calendar() -> void:
 	if day_number == 1:
 		calendar_label.text = "MON"
@@ -142,3 +139,58 @@ func _update_calendar() -> void:
 		calendar_label.text = "THI"
 	if day_number == 5:
 		calendar_label.text = "FRI"
+
+func _on_ship_pressed() -> void:
+	var result: bool = compare_criteria(current_criteria_selection, current_package_data)
+	if result:
+		correct_choices += 1
+	else:
+		mistake_choices += 1
+	print(correct_choices)
+	print(mistake_choices)
+	
+func _on_hold_pressed() -> void:
+	var result: bool = compare_criteria(current_criteria_selection, current_package_data)
+	if !result:
+		correct_choices += 1
+	else:
+		mistake_choices += 1
+	print(correct_choices)
+	print(mistake_choices)
+	
+	
+# Randomly picks N unique criteria (out of the 7 flag-type ones, indices 0-6)
+# and randomly decides if each should be true or false.
+# Returns a Dictionary { criteria_index: bool }
+func generate_criteria_selection(n: int) -> Dictionary:
+	var indices: Array = range(7) # 0..6
+	indices.shuffle()
+	n = clampi(n, 0, 7)
+
+	var selection: Dictionary = {}
+	for i in range(n):
+		var idx: int = indices[i]
+		selection[idx] = randi() % 2 == 0 # true or false
+	return selection
+
+# Compares a criteria selection dictionary (indices 0-6) against actual PackageData
+# by offsetting each key by 4 to match PackageData's property order.
+# Returns true if the package matches ALL conditions in the selection.
+func compare_criteria(selection: Dictionary, package_data: PackageData) -> bool:
+	# order must match PackageData's bool exports, offset by 4
+	var criteria_getters: Array[Callable] = [
+		func(): return package_data.is_flammable,
+		func(): return package_data.is_fragile,
+		func(): return package_data.is_radioactive,
+		func(): return package_data.is_temperature_sensitive,
+		func(): return package_data.keep_dry,
+		func(): return package_data.requires_careful_handling,
+		func(): return package_data.requires_upright,
+	]
+
+	for key in selection.keys():
+		var expected: bool = selection[key]
+		var actual: bool = criteria_getters[key].call()
+		if actual != expected:
+			return false
+	return true

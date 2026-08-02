@@ -6,6 +6,8 @@ extends Area2D
 @onready var path: Path2D = $Path2D
 @onready var package_pop_up: Sprite2D = $"../PackagePopUp"
 @onready var tutorial_arrow_box: AnimatedSprite2D = $TutorialArrowBox
+@onready var game_manager: Node = $"../GameManager"
+
 
 var current_package = null
 var is_first_package : bool = true
@@ -66,9 +68,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			package_pop_up.visible = true
 			tutorial_arrow_box.visible = false
 			
-func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	stop_rolling()
 	current_package = area
+	game_manager.current_package_data = area.data
 	package_pop_up._parse_data(
 	current_package.data.number,
 	current_package.data.address,
@@ -91,10 +94,6 @@ func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, 
 		is_first_package = false
 		
 	
-	
-	
-
-
 func _on_ship_pressed() -> void:
 	current_package.queue_free()
 	can_open_package_info = false

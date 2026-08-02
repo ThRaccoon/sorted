@@ -21,19 +21,22 @@ var stickers: Dictionary = {
 
 func generate_package(day_required_count: int) -> Package:
 	var data := PackageData.new()
-
 	data.number = randi_range(1000000000, 9999999999)
 	data.address = Enums.Address.values().pick_random()
-	data.weight = randi_range(5, 25)
+	data.weight = randi_range(1, 20)
 	data.volume = randi_range(1, 4)
 
 	var all_criteria: Array = Enums.CriteriaType.values()
-	all_criteria.shuffle()
-	var true_count: int = min(day_required_count + randi_range(1, 2), all_criteria.size())
+	# first 4 enum values are always active (NUMBER, ADDRESS, VOLUME, WEIGHT)
+	var base_criteria: Array = all_criteria.slice(0, 4)
+	var flag_criteria: Array = all_criteria.slice(4)
+	flag_criteria.shuffle()
+
+	var true_count: int = min(day_required_count + randi_range(1, 2), flag_criteria.size())
 
 	var active: Array[Enums.CriteriaType] = []
-	active.assign(all_criteria.slice(0, true_count))
-
+	active.assign(base_criteria)
+	active.append_array(flag_criteria.slice(0, true_count))
 	data.active_criterias = active
 
 	for c in active:
@@ -59,5 +62,4 @@ func generate_package(day_required_count: int) -> Package:
 		package.apply_sticker(stickers[shown])
 	else:
 		package.apply_sticker(null)
-
 	return package
