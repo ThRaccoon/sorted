@@ -2,9 +2,15 @@ class_name Rail
 extends Area2D
 @onready var anim: AnimatedSprite2D = $Anim
 @onready var sfx: AudioStreamPlayer2D = $SFX
-@onready var col: CollisionShape2D = $Col
 @onready var marker: Marker2D = $Marker2D
 @onready var path: Path2D = $Path2D
+@onready var package_pop_up: Sprite2D = $"../PackagePopUp"
+@onready var tutorial_arrow_box: AnimatedSprite2D = $TutorialArrowBox
+
+var current_package = null
+var is_first_package : bool = true
+var can_open_package_info :bool = false
+var is_mouse_inside :bool = false
 
 var generator: PackageGenerator = PackageGenerator.new()
 var travel_time: float = 2.0  # seconds to cross the whole belt
@@ -31,7 +37,6 @@ func _process(delta: float) -> void:
 		package.global_position = path.to_global(local_pos)
 	for package in to_remove:
 		_active_packages.erase(package)
-		_on_package_reached_end(package)
 
 func start_rolling() -> void:
 	anim.play("roll")
@@ -49,11 +54,54 @@ func _spawn_package() -> void:
 	package.global_position = path.to_global(path.curve.sample_baked(0.0))
 	_active_packages[package] = 0.0
 
-func _on_package_reached_end(package: Package) -> void:
-	# hook for whatever happens next — enable inspection, hand off to next system, etc.
-	package.enable_inspection()
+func _on_mouse_entered() -> void:
+	is_mouse_inside = true
 
+func _on_mouse_exited() -> void:
+	is_mouse_inside = false
 
+func _unhandled_input(event: InputEvent) -> void:
+	if is_mouse_inside and can_open_package_info and event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			package_pop_up.visible = true
+			tutorial_arrow_box.visible = false
+			
 func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
 	stop_rolling()
+	current_package = area
+	package_pop_up._parse_data(
+	current_package.data.number,
+	current_package.data.address,
+	current_package.data.weight,
+	current_package.data.volume,
+	current_package.data.is_flammable,
+	current_package.data.is_fragile,
+	current_package.data.is_radioactive,
+	current_package.data.is_temperature_sensitive,
+	current_package.data.keep_dry,
+	current_package.data.requires_careful_handling,
+	current_package.data.requires_upright
+	)
+	can_open_package_info = true
+	print(current_package.data.active_criterias)
+		
+	if is_first_package:
+		await get_tree().create_timer(0.2).timeout
+		tutorial_arrow_box.visible = true
+		is_first_package = false
+		
 	
+	
+	
+
+
+func _on_ship_pressed() -> void:
+	current_package.queue_free()
+	can_open_package_info = false
+	package_pop_up.visible = false
+
+
+func _on_hold_pressed() -> void:
+	current_package.queue_free()
+	can_open_package_info = false
+	package_pop_up.visible = false

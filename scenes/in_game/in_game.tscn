@@ -9,16 +9,26 @@
 [ext_resource type="Script" uid="uid://cg4dxmjrxeyac" path="res://scenes/in_game/lever.gd" id="4_vcank"]
 [ext_resource type="Texture2D" uid="uid://de283wsi1i2bl" path="res://assets/sprites/manager/manager_animation_sheet.png" id="7_etdxo"]
 [ext_resource type="FontFile" uid="uid://df3d4b8sg30c2" path="res://assets/font/Jersey10-Regular.ttf" id="8_g15a4"]
+[ext_resource type="Texture2D" uid="uid://dkynommiddf1v" path="res://assets/sprites/tutorial_arrows/red_arrow_down_sheet.png" id="8_hs64y"]
 [ext_resource type="AudioStream" uid="uid://dq0j2ebmjx0fl" path="res://assets/sfx/speach_loop_low_sfx.wav" id="8_xxed4"]
 [ext_resource type="Texture2D" uid="uid://kaa1tkmkipax" path="res://assets/sprites/box_popup/box_popup.png" id="10_w1082"]
 [ext_resource type="Texture2D" uid="uid://dagxjslorp48h" path="res://assets/sprites/tick/tick.png" id="11_5ywo6"]
 [ext_resource type="Texture2D" uid="uid://b2huqw4cxe1gr" path="res://assets/sprites/buttons/button_close.png" id="12_0i42c"]
+[ext_resource type="Texture2D" uid="uid://dmw4cvbdlx65a" path="res://assets/sprites/buttons/button_geen_small.png" id="12_pdfvj"]
 [ext_resource type="Texture2D" uid="uid://cabh6wofqd40g" path="res://assets/sprites/buttons/button_close_hoverd.png" id="13_f7kmd"]
+[ext_resource type="Texture2D" uid="uid://4fd20oaj1uh7" path="res://assets/sprites/buttons/button_geen_small_hoverd.png" id="13_sfkj0"]
 [ext_resource type="Texture2D" uid="uid://cjusjkcm8h1e0" path="res://assets/sprites/buttons/button_green.png" id="14_pfn54"]
+[ext_resource type="Script" uid="uid://bob3sgpq3t3jy" path="res://scenes/in_game/package_pop_up.gd" id="15_sfkj0"]
 [ext_resource type="Texture2D" uid="uid://dhmghuhcypeqa" path="res://assets/sprites/buttons/button_green_hoverd.png" id="15_vum0t"]
 [ext_resource type="Texture2D" uid="uid://d0bpuyttid6jl" path="res://assets/sprites/buttons/button_blue.png" id="16_vgbfp"]
 [ext_resource type="Texture2D" uid="uid://ckcuuou20a0kd" path="res://assets/sprites/buttons/button_blue_hoverd.png" id="17_hs64y"]
 [ext_resource type="Texture2D" uid="uid://dxwnvwryjy2c3" path="res://assets/sprites/clock/clock_animation_sheet.png" id="19_vgbfp"]
+[ext_resource type="Texture2D" uid="uid://bqv0qa77bxj51" path="res://assets/sprites/node_icon/note_icon.png" id="21_oi1v3"]
+[ext_resource type="Texture2D" uid="uid://dwc1dpk11wktb" path="res://assets/sprites/node_icon/note_icon_hovered.png" id="22_vyi75"]
+[ext_resource type="Texture2D" uid="uid://covlclm3nuhqw" path="res://assets/sprites/tutorial_arrows/red_arrow_right_sheet.png" id="23_vyi75"]
+[ext_resource type="Texture2D" uid="uid://cdxdgenvsdkfe" path="res://assets/sprites/node_popup/node_popup.png" id="24_2m768"]
+[ext_resource type="Script" uid="uid://deluhkihb7ujd" path="res://scenes/in_game/node_pop_up.gd" id="25_k2iyd"]
+[ext_resource type="Texture2D" uid="uid://s15vufsrj0g3" path="res://assets/sprites/calendar/calendar_icon.png" id="29_u7txd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b5smo"]
 atlas = ExtResource("2_qrcn6")
@@ -70,14 +80,33 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cxvwr"]
-radius = 35.0
-
 [sub_resource type="Curve2D" id="Curve2D_xxed4"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -220, -53, 0, 0, 0, 0, -220, -14, 0, 0, 0, 0, -155, 18, 0, 0, 0, 0, 31, -78, 0, 0, 0, 0, 217, 19, 0, 0, 0, 0, 90, 80)
 }
 point_count = 6
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi1v3"]
+atlas = ExtResource("8_hs64y")
+region = Rect2(0, 0, 20, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyi75"]
+atlas = ExtResource("8_hs64y")
+region = Rect2(20, 0, 20, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7b1uf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi1v3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyi75")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xxed4"]
 atlas = ExtResource("4_2l1wr")
@@ -145,7 +174,29 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 2.5
+"speed": 2.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m768"]
+atlas = ExtResource("23_vyi75")
+region = Rect2(0, 0, 20, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2iyd"]
+atlas = ExtResource("23_vyi75")
+region = Rect2(20, 0, 20, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hgmbb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m768")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2iyd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
 }]
 
 [node name="InGame" type="Node2D" unique_id=1365823894]
@@ -178,16 +229,22 @@ animation = &"roll"
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="Rail" unique_id=1978370230]
 
-[node name="Col" type="CollisionShape2D" parent="Rail" unique_id=1145415087]
-position = Vector2(81, 103)
-shape = SubResource("CircleShape2D_cxvwr")
-
 [node name="Path2D" type="Path2D" parent="Rail" unique_id=1407870300]
 curve = SubResource("Curve2D_xxed4")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Rail/Path2D" unique_id=1724756426]
 position = Vector2(-220, -53)
 rotation = 1.5707964
+
+[node name="TutorialArrowBox" type="AnimatedSprite2D" parent="Rail" unique_id=2068591748]
+visible = false
+z_index = 4
+position = Vector2(91, 46)
+sprite_frames = SubResource("SpriteFrames_7b1uf")
+autoplay = "default"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rail" unique_id=1967845195]
+polygon = PackedVector2Array(43, 104, 91, 128, 140, 104, 140, 57, 92, 32, 44, 57, 43, 103)
 
 [node name="Lever" type="Area2D" parent="." unique_id=664103988 node_paths=PackedStringArray("rail")]
 z_index = 2
@@ -204,8 +261,13 @@ animation = &"click"
 position = Vector2(100, 125)
 shape = SubResource("CircleShape2D_1xenm")
 
-[node name="Manager" type="AnimatedSprite2D" parent="." unique_id=1966658893]
+[node name="TutorialArrowLever" type="AnimatedSprite2D" parent="Lever" unique_id=189809224]
 visible = false
+position = Vector2(99, 109)
+sprite_frames = SubResource("SpriteFrames_7b1uf")
+autoplay = "default"
+
+[node name="Manager" type="AnimatedSprite2D" parent="." unique_id=1966658893]
 sprite_frames = SubResource("SpriteFrames_d7top")
 animation = &"talk"
 autoplay = "talk"
@@ -214,16 +276,17 @@ autoplay = "talk"
 stream = ExtResource("8_xxed4")
 
 [node name="Speach" type="Label" parent="Manager" unique_id=235223123]
-offset_left = -232.0
-offset_top = 93.0
-offset_right = -44.0
-offset_bottom = 153.0
+offset_left = -231.0
+offset_top = 85.0
+offset_right = -4.0
+offset_bottom = 145.0
 theme_override_colors/font_color = Color(0.85882354, 0.85882354, 0.85882354, 1)
 theme_override_fonts/font = ExtResource("8_g15a4")
-text = "THIS IS UNACCEPTABLE! 
-You're putting the whole operation at risk!"
+text = "Every package has an information label. 
+Use the details on the label to decide 
+if it meets today's criteria."
 
-[node name="Speach2" type="Label" parent="Manager" unique_id=228258795]
+[node name="Label" type="Label" parent="Manager" unique_id=228258795]
 offset_left = -272.0
 offset_top = 133.0
 offset_right = -222.0
@@ -233,9 +296,30 @@ theme_override_fonts/font = ExtResource("8_g15a4")
 theme_override_font_sizes/font_size = 12
 text = "MANAGER"
 
+[node name="ManagerOkButton" type="TextureButton" parent="Manager" unique_id=35026796]
+offset_left = -22.0
+offset_top = 129.0
+offset_right = 9.0
+offset_bottom = 145.0
+texture_normal = ExtResource("12_pdfvj")
+texture_pressed = ExtResource("12_pdfvj")
+texture_hover = ExtResource("13_sfkj0")
+
+[node name="Label" type="Label" parent="Manager/ManagerOkButton" unique_id=1950424467]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -1.0
+offset_right = 50.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.85882354, 0.85882354, 0.85882354, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "OK"
+
 [node name="PackagePopUp" type="Sprite2D" parent="." unique_id=2065638801]
-z_index = 3
+visible = false
+z_index = 4
 texture = ExtResource("10_w1082")
+script = ExtResource("15_sfkj0")
 
 [node name="Number" type="Label" parent="PackagePopUp" unique_id=593251593]
 offset_left = -92.0
@@ -437,6 +521,7 @@ theme_override_fonts/font = ExtResource("8_g15a4")
 text = "H O L D"
 
 [node name="Clock" type="AnimatedSprite2D" parent="." unique_id=1654927971]
+position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_1drl6")
 autoplay = "default"
 
@@ -446,17 +531,88 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -289.0
+offset_left = -290.0
 offset_top = -295.0
-offset_right = -241.0
+offset_right = -250.0
 offset_bottom = -277.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.30980393, 0.68235296, 0.19607843, 1)
 theme_override_fonts/font = ExtResource("8_g15a4")
 theme_override_font_sizes/font_size = 14
-text = " 0 0   0 0"
+text = " 1 8   0 0"
+
+[node name="NodeButton" type="TextureButton" parent="." unique_id=213335375]
+offset_left = 252.0
+offset_top = -143.0
+offset_right = 277.0
+offset_bottom = -104.0
+texture_normal = ExtResource("21_oi1v3")
+texture_pressed = ExtResource("21_oi1v3")
+texture_hover = ExtResource("22_vyi75")
+
+[node name="TutorialArrowNode" type="AnimatedSprite2D" parent="NodeButton" unique_id=1092615014]
+visible = false
+position = Vector2(-6, 22)
+sprite_frames = SubResource("SpriteFrames_hgmbb")
+autoplay = "default"
+
+[node name="NodePopUp" type="Sprite2D" parent="." unique_id=1109428029]
+visible = false
+z_index = 4
+texture = ExtResource("24_2m768")
+script = ExtResource("25_k2iyd")
+
+[node name="CloseButton" type="TextureButton" parent="NodePopUp" unique_id=385389250]
+offset_left = 91.0
+offset_top = -133.0
+offset_right = 102.0
+offset_bottom = -122.0
+texture_normal = ExtResource("12_0i42c")
+texture_pressed = ExtResource("12_0i42c")
+texture_hover = ExtResource("13_f7kmd")
+
+[node name="NodeText" type="Label" parent="NodePopUp" unique_id=536004159]
+offset_left = -90.0
+offset_top = -99.0
+offset_right = 91.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 14
+text = "Today's quota is at least 5 packages.
+Ship only packages that are:
+- Flamable
+- Not Toxic
+- Addres is north side
+
+
+"
+clip_text = true
+
+[node name="Calendar" type="Sprite2D" parent="." unique_id=513700969]
+texture = ExtResource("29_u7txd")
+
+[node name="CalendarLabel" type="Label" parent="Calendar" unique_id=858940986]
+offset_left = -76.0
+offset_top = -135.0
+offset_right = -36.0
+offset_bottom = -117.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "MON"
 
 [connection signal="area_shape_entered" from="Rail" to="Rail" method="_on_area_shape_entered"]
+[connection signal="mouse_entered" from="Rail" to="Rail" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Rail" to="Rail" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="Lever" to="Lever" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Lever" to="Lever" method="_on_mouse_exited"]
+[connection signal="pressed" from="Manager/ManagerOkButton" to="GameManager" method="_on_manager_ok_button_pressed"]
+[connection signal="pressed" from="PackagePopUp/CloseButton" to="PackagePopUp" method="_on_close_button_pressed"]
+[connection signal="pressed" from="PackagePopUp/Ship" to="GameManager" method="_on_ship_pressed"]
+[connection signal="pressed" from="PackagePopUp/Ship" to="Rail" method="_on_ship_pressed"]
+[connection signal="pressed" from="PackagePopUp/Hold" to="GameManager" method="_on_hold_pressed"]
+[connection signal="pressed" from="PackagePopUp/Hold" to="Rail" method="_on_hold_pressed"]
+[connection signal="pressed" from="NodeButton" to="NodePopUp" method="_on_node_button_pressed"]
+[connection signal="pressed" from="NodePopUp/CloseButton" to="NodePopUp" method="_on_close_button_pressed"]

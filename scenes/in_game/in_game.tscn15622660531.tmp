@@ -1,0 +1,600 @@
+[gd_scene format=3 uid="uid://cytgs2krsyqpt"]
+
+[ext_resource type="Texture2D" uid="uid://drad866i52qlg" path="res://assets/sprites/background/background.png" id="1_vdfen"]
+[ext_resource type="Script" uid="uid://c3u7fo0ipa4o5" path="res://scenes/in_game/game_manager.gd" id="1_vum0t"]
+[ext_resource type="Texture2D" uid="uid://en2s4m3p6f7" path="res://assets/sprites/dropper/dropper.png" id="2_b5smo"]
+[ext_resource type="Texture2D" uid="uid://dqcplofuvsa4i" path="res://assets/sprites/rail/rail_animation_sheet.png" id="2_qrcn6"]
+[ext_resource type="Script" uid="uid://b42dwv0vufhom" path="res://scenes/in_game/rail.gd" id="3_jdxkp"]
+[ext_resource type="Texture2D" uid="uid://dpasip877qlv6" path="res://assets/sprites/lever/lever_animation_sheet.png" id="4_2l1wr"]
+[ext_resource type="Script" uid="uid://cg4dxmjrxeyac" path="res://scenes/in_game/lever.gd" id="4_vcank"]
+[ext_resource type="Texture2D" uid="uid://de283wsi1i2bl" path="res://assets/sprites/manager/manager_animation_sheet.png" id="7_etdxo"]
+[ext_resource type="FontFile" uid="uid://df3d4b8sg30c2" path="res://assets/font/Jersey10-Regular.ttf" id="8_g15a4"]
+[ext_resource type="Texture2D" uid="uid://dkynommiddf1v" path="res://assets/sprites/tutorial_arrows/red_arrow_down_sheet.png" id="8_hs64y"]
+[ext_resource type="AudioStream" uid="uid://dq0j2ebmjx0fl" path="res://assets/sfx/speach_loop_low_sfx.wav" id="8_xxed4"]
+[ext_resource type="Texture2D" uid="uid://kaa1tkmkipax" path="res://assets/sprites/box_popup/box_popup.png" id="10_w1082"]
+[ext_resource type="Texture2D" uid="uid://dagxjslorp48h" path="res://assets/sprites/tick/tick.png" id="11_5ywo6"]
+[ext_resource type="Texture2D" uid="uid://b2huqw4cxe1gr" path="res://assets/sprites/buttons/button_close.png" id="12_0i42c"]
+[ext_resource type="Texture2D" uid="uid://dmw4cvbdlx65a" path="res://assets/sprites/buttons/button_geen_small.png" id="12_pdfvj"]
+[ext_resource type="Texture2D" uid="uid://cabh6wofqd40g" path="res://assets/sprites/buttons/button_close_hoverd.png" id="13_f7kmd"]
+[ext_resource type="Texture2D" uid="uid://4fd20oaj1uh7" path="res://assets/sprites/buttons/button_geen_small_hoverd.png" id="13_sfkj0"]
+[ext_resource type="Texture2D" uid="uid://cjusjkcm8h1e0" path="res://assets/sprites/buttons/button_green.png" id="14_pfn54"]
+[ext_resource type="Script" uid="uid://bob3sgpq3t3jy" path="res://scenes/in_game/package_pop_up.gd" id="15_sfkj0"]
+[ext_resource type="Texture2D" uid="uid://dhmghuhcypeqa" path="res://assets/sprites/buttons/button_green_hoverd.png" id="15_vum0t"]
+[ext_resource type="Texture2D" uid="uid://d0bpuyttid6jl" path="res://assets/sprites/buttons/button_blue.png" id="16_vgbfp"]
+[ext_resource type="Texture2D" uid="uid://ckcuuou20a0kd" path="res://assets/sprites/buttons/button_blue_hoverd.png" id="17_hs64y"]
+[ext_resource type="Texture2D" uid="uid://dxwnvwryjy2c3" path="res://assets/sprites/clock/clock_animation_sheet.png" id="19_vgbfp"]
+[ext_resource type="Texture2D" uid="uid://bqv0qa77bxj51" path="res://assets/sprites/node_icon/note_icon.png" id="21_oi1v3"]
+[ext_resource type="Texture2D" uid="uid://dwc1dpk11wktb" path="res://assets/sprites/node_icon/note_icon_hovered.png" id="22_vyi75"]
+[ext_resource type="Texture2D" uid="uid://covlclm3nuhqw" path="res://assets/sprites/tutorial_arrows/red_arrow_right_sheet.png" id="23_vyi75"]
+[ext_resource type="Texture2D" uid="uid://cdxdgenvsdkfe" path="res://assets/sprites/node_popup/node_popup.png" id="24_2m768"]
+[ext_resource type="Script" uid="uid://deluhkihb7ujd" path="res://scenes/in_game/node_pop_up.gd" id="25_k2iyd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5smo"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(0, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l1wr"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(600, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcank"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(1200, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdxkp"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(1800, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etdxo"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(2400, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g15a4"]
+atlas = ExtResource("2_qrcn6")
+region = Rect2(3000, 0, 600, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o05qi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5smo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2l1wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcank")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdxkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etdxo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g15a4")
+}],
+"loop": 1,
+"name": &"roll",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cxvwr"]
+radius = 35.0
+
+[sub_resource type="Curve2D" id="Curve2D_xxed4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -220, -53, 0, 0, 0, 0, -220, -14, 0, 0, 0, 0, -155, 18, 0, 0, 0, 0, 31, -78, 0, 0, 0, 0, 217, 19, 0, 0, 0, 0, 90, 80)
+}
+point_count = 6
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi1v3"]
+atlas = ExtResource("8_hs64y")
+region = Rect2(0, 0, 20, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyi75"]
+atlas = ExtResource("8_hs64y")
+region = Rect2(20, 0, 20, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7b1uf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi1v3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyi75")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxed4"]
+atlas = ExtResource("4_2l1wr")
+region = Rect2(0, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1082"]
+atlas = ExtResource("4_2l1wr")
+region = Rect2(600, 0, 600, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xenm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxed4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1082")
+}],
+"loop": 0,
+"name": &"click",
+"speed": 2.5
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1xenm"]
+radius = 12.165525
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ywo6"]
+atlas = ExtResource("7_etdxo")
+region = Rect2(0, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie0uq"]
+atlas = ExtResource("7_etdxo")
+region = Rect2(600, 0, 600, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d7top"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ywo6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ie0uq")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hs64y"]
+atlas = ExtResource("19_vgbfp")
+region = Rect2(0, 0, 600, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq3as"]
+atlas = ExtResource("19_vgbfp")
+region = Rect2(600, 0, 600, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1drl6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hs64y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xq3as")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m768"]
+atlas = ExtResource("23_vyi75")
+region = Rect2(0, 0, 20, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2iyd"]
+atlas = ExtResource("23_vyi75")
+region = Rect2(20, 0, 20, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hgmbb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m768")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2iyd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="InGame" type="Node2D" unique_id=1365823894]
+
+[node name="GameManager" type="Node" parent="." unique_id=759827839]
+script = ExtResource("1_vum0t")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1373597483]
+z_index = -10
+texture = ExtResource("1_vdfen")
+
+[node name="Dropper" type="Sprite2D" parent="." unique_id=1599960372]
+z_index = 2
+texture = ExtResource("2_b5smo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1541821645]
+
+[node name="Rail" type="Area2D" parent="." unique_id=2053386638]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_jdxkp")
+
+[node name="Marker2D" type="Marker2D" parent="Rail" unique_id=1838994521]
+position = Vector2(-221, -53)
+
+[node name="Anim" type="AnimatedSprite2D" parent="Rail" unique_id=754749425]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_o05qi")
+animation = &"roll"
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Rail" unique_id=1978370230]
+
+[node name="Col" type="CollisionShape2D" parent="Rail" unique_id=1145415087]
+position = Vector2(81, 103)
+shape = SubResource("CircleShape2D_cxvwr")
+
+[node name="Path2D" type="Path2D" parent="Rail" unique_id=1407870300]
+curve = SubResource("Curve2D_xxed4")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Rail/Path2D" unique_id=1724756426]
+position = Vector2(-220, -53)
+rotation = 1.5707964
+
+[node name="TutorialArrowBox" type="AnimatedSprite2D" parent="Rail" unique_id=2068591748]
+z_index = 4
+position = Vector2(91, 46)
+sprite_frames = SubResource("SpriteFrames_7b1uf")
+autoplay = "default"
+
+[node name="Lever" type="Area2D" parent="." unique_id=664103988 node_paths=PackedStringArray("rail")]
+z_index = 2
+script = ExtResource("4_vcank")
+rail = NodePath("../Rail")
+
+[node name="Anim" type="AnimatedSprite2D" parent="Lever" unique_id=529978961]
+sprite_frames = SubResource("SpriteFrames_1xenm")
+animation = &"click"
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Lever" unique_id=1969973261]
+
+[node name="Col" type="CollisionShape2D" parent="Lever" unique_id=561383194]
+position = Vector2(100, 125)
+shape = SubResource("CircleShape2D_1xenm")
+
+[node name="TutorialArrowLever" type="AnimatedSprite2D" parent="Lever" unique_id=189809224]
+visible = false
+position = Vector2(99, 109)
+sprite_frames = SubResource("SpriteFrames_7b1uf")
+autoplay = "default"
+
+[node name="Manager" type="AnimatedSprite2D" parent="." unique_id=1966658893]
+sprite_frames = SubResource("SpriteFrames_d7top")
+animation = &"talk"
+autoplay = "talk"
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Manager" unique_id=678224114]
+stream = ExtResource("8_xxed4")
+
+[node name="Speach" type="Label" parent="Manager" unique_id=235223123]
+offset_left = -231.0
+offset_top = 85.0
+offset_right = -4.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(0.85882354, 0.85882354, 0.85882354, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "Every package has an information label. 
+Use the details on the label to decide 
+if it meets today's criteria."
+
+[node name="Label" type="Label" parent="Manager" unique_id=228258795]
+offset_left = -272.0
+offset_top = 133.0
+offset_right = -222.0
+offset_bottom = 151.0
+theme_override_colors/font_color = Color(0.85882354, 0.85882354, 0.85882354, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 12
+text = "MANAGER"
+
+[node name="ManagerOkButton" type="TextureButton" parent="Manager" unique_id=35026796]
+offset_left = -22.0
+offset_top = 129.0
+offset_right = 9.0
+offset_bottom = 145.0
+texture_normal = ExtResource("12_pdfvj")
+texture_pressed = ExtResource("12_pdfvj")
+texture_hover = ExtResource("13_sfkj0")
+
+[node name="Label" type="Label" parent="Manager/ManagerOkButton" unique_id=1950424467]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -1.0
+offset_right = 50.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.85882354, 0.85882354, 0.85882354, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "OK"
+
+[node name="PackagePopUp" type="Sprite2D" parent="." unique_id=2065638801]
+z_index = 4
+texture = ExtResource("10_w1082")
+script = ExtResource("15_sfkj0")
+
+[node name="Number" type="Label" parent="PackagePopUp" unique_id=593251593]
+offset_left = -92.0
+offset_top = -126.0
+offset_right = -47.0
+offset_bottom = -103.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Number:"
+
+[node name="Address" type="Label" parent="PackagePopUp" unique_id=4473490]
+offset_left = -92.0
+offset_top = -113.0
+offset_right = -47.0
+offset_bottom = -90.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Addres: "
+
+[node name="Weight" type="Label" parent="PackagePopUp" unique_id=522882985]
+offset_left = -93.0
+offset_top = -100.0
+offset_right = -48.0
+offset_bottom = -77.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Weight: "
+
+[node name="Volume" type="Label" parent="PackagePopUp" unique_id=660215478]
+offset_left = -93.0
+offset_top = -87.0
+offset_right = -48.0
+offset_bottom = -64.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Volume: "
+
+[node name="Flammable" type="Label" parent="PackagePopUp" unique_id=1379009870]
+offset_left = -93.0
+offset_top = -74.0
+offset_right = -48.0
+offset_bottom = -51.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Flammable: "
+
+[node name="FlammableTick" type="Sprite2D" parent="PackagePopUp/Flammable" unique_id=714030823]
+position = Vector2(174, 9)
+texture = ExtResource("11_5ywo6")
+
+[node name="Fragile" type="Label" parent="PackagePopUp" unique_id=1402697205]
+offset_left = -93.0
+offset_top = -61.0
+offset_right = -48.0
+offset_bottom = -38.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Fragile: "
+
+[node name="FragileTick" type="Sprite2D" parent="PackagePopUp/Fragile" unique_id=2006030712]
+position = Vector2(174, 9)
+texture = ExtResource("11_5ywo6")
+
+[node name="Radioactive" type="Label" parent="PackagePopUp" unique_id=947671329]
+offset_left = -93.0
+offset_top = -48.0
+offset_right = -48.0
+offset_bottom = -25.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Radio Active: "
+
+[node name="RadioactiveTick" type="Sprite2D" parent="PackagePopUp/Radioactive" unique_id=35897296]
+position = Vector2(174, 9)
+texture = ExtResource("11_5ywo6")
+
+[node name="TemperatureSensitive" type="Label" parent="PackagePopUp" unique_id=174112656]
+offset_left = -93.0
+offset_top = -35.0
+offset_right = -48.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Temperature Sensitive: "
+
+[node name="TemperatureTick" type="Sprite2D" parent="PackagePopUp/TemperatureSensitive" unique_id=55281864]
+position = Vector2(174, 9)
+texture = ExtResource("11_5ywo6")
+
+[node name="KeepDry" type="Label" parent="PackagePopUp" unique_id=674304925]
+offset_left = -93.0
+offset_top = -22.0
+offset_right = -48.0
+offset_bottom = 1.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Keep Dry: "
+
+[node name="KeepDryTick" type="Sprite2D" parent="PackagePopUp/KeepDry" unique_id=1656258334]
+position = Vector2(174, 9)
+texture = ExtResource("11_5ywo6")
+
+[node name="CarefulHandling" type="Label" parent="PackagePopUp" unique_id=436712426]
+offset_left = -93.0
+offset_top = -9.0
+offset_right = -48.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Careful Handling: "
+
+[node name="CarefulHandlingTick" type="Sprite2D" parent="PackagePopUp/CarefulHandling" unique_id=1724067044]
+position = Vector2(174, 9)
+texture = ExtResource("11_5ywo6")
+
+[node name="UpRight" type="Label" parent="PackagePopUp" unique_id=67628805]
+offset_left = -93.0
+offset_top = 4.0
+offset_right = -48.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 15
+text = "  Up Right: "
+
+[node name="UpRightTick" type="Sprite2D" parent="PackagePopUp/UpRight" unique_id=189885638]
+position = Vector2(174, 9)
+texture = ExtResource("11_5ywo6")
+
+[node name="CloseButton" type="TextureButton" parent="PackagePopUp" unique_id=1837242316]
+offset_left = 91.0
+offset_top = -133.0
+offset_right = 102.0
+offset_bottom = -122.0
+texture_normal = ExtResource("12_0i42c")
+texture_pressed = ExtResource("12_0i42c")
+texture_hover = ExtResource("13_f7kmd")
+
+[node name="Ship" type="TextureButton" parent="PackagePopUp" unique_id=603823777]
+offset_left = 8.0
+offset_top = 96.0
+offset_right = 86.0
+offset_bottom = 112.0
+texture_normal = ExtResource("14_pfn54")
+texture_pressed = ExtResource("14_pfn54")
+texture_hover = ExtResource("15_vum0t")
+
+[node name="Ship" type="Label" parent="PackagePopUp/Ship" unique_id=844716287]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -9.0
+offset_right = 18.5
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.69803923, 0.69803923, 0.69803923, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "S H I P"
+
+[node name="Hold" type="TextureButton" parent="PackagePopUp" unique_id=837368440]
+offset_left = -86.0
+offset_top = 96.0
+offset_right = -8.0
+offset_bottom = 112.0
+texture_normal = ExtResource("16_vgbfp")
+texture_pressed = ExtResource("16_vgbfp")
+texture_hover = ExtResource("17_hs64y")
+
+[node name="Ship" type="Label" parent="PackagePopUp/Hold" unique_id=1179872495]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -9.0
+offset_right = 18.5
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.69803923, 0.69803923, 0.69803923, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+text = "H O L D"
+
+[node name="Clock" type="AnimatedSprite2D" parent="." unique_id=1654927971]
+sprite_frames = SubResource("SpriteFrames_1drl6")
+autoplay = "default"
+
+[node name="ClockLabel" type="Label" parent="Clock" unique_id=423021597]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -295.0
+offset_right = -250.0
+offset_bottom = -277.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.30980393, 0.68235296, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 14
+text = " 1 8   0 0"
+
+[node name="NodeButton" type="TextureButton" parent="." unique_id=213335375]
+offset_left = 252.0
+offset_top = -143.0
+offset_right = 277.0
+offset_bottom = -104.0
+texture_normal = ExtResource("21_oi1v3")
+texture_pressed = ExtResource("21_oi1v3")
+texture_hover = ExtResource("22_vyi75")
+
+[node name="TutorialArrowNode" type="AnimatedSprite2D" parent="NodeButton" unique_id=1092615014]
+visible = false
+position = Vector2(-6, 22)
+sprite_frames = SubResource("SpriteFrames_hgmbb")
+autoplay = "default"
+
+[node name="NodePopUp" type="Sprite2D" parent="." unique_id=1109428029]
+visible = false
+z_index = 4
+texture = ExtResource("24_2m768")
+script = ExtResource("25_k2iyd")
+
+[node name="CloseButton" type="TextureButton" parent="NodePopUp" unique_id=385389250]
+offset_left = 91.0
+offset_top = -133.0
+offset_right = 102.0
+offset_bottom = -122.0
+texture_normal = ExtResource("12_0i42c")
+texture_pressed = ExtResource("12_0i42c")
+texture_hover = ExtResource("13_f7kmd")
+
+[node name="NodeText" type="Label" parent="NodePopUp" unique_id=536004159]
+offset_left = -90.0
+offset_top = -99.0
+offset_right = 91.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("8_g15a4")
+theme_override_font_sizes/font_size = 14
+text = "Today's quota is at least 5 packages.
+Ship only packages that are:
+- Flamable
+- Not Toxic
+- Addres is north side
+
+
+"
+clip_text = true
+
+[connection signal="area_shape_entered" from="Rail" to="Rail" method="_on_area_shape_entered"]
+[connection signal="mouse_entered" from="Lever" to="Lever" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Lever" to="Lever" method="_on_mouse_exited"]
+[connection signal="pressed" from="Manager/ManagerOkButton" to="GameManager" method="_on_manager_ok_button_pressed"]
+[connection signal="pressed" from="PackagePopUp/CloseButton" to="PackagePopUp" method="_on_close_button_pressed"]
+[connection signal="pressed" from="NodeButton" to="NodePopUp" method="_on_node_button_pressed"]
+[connection signal="pressed" from="NodePopUp/CloseButton" to="NodePopUp" method="_on_close_button_pressed"]

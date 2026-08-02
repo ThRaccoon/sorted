@@ -28,6 +28,3 @@ func apply_sticker(texture: Texture2D) -> void:
 	_cache_nodes()
 	sticker_spr.texture = texture
 	sticker_spr.visible = texture != null
-
-func enable_inspection() -> void:
-	input_pickable = true
